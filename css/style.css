@@ -1,0 +1,909 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+body{
+    height: 4000px;
+   background:#d5ebc5;
+}
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 5%;
+    background:#d3e6c7;
+    border-bottom: 1px solid #003000;
+    font-size: 13px;
+}
+.top-bar a {
+    text-decoration: none;
+    color: #000000;
+    margin-right: 15px;
+    position: relative;
+    padding:0px 5px;
+    transition: color 0.3s ease;
+    display: inline-block;
+}
+.top-bar a::before{
+    content: " ";
+    position: absolute;
+    width: 2px;
+    height: 0;
+    left: 0;
+    top: 0;
+    background-color: #000000;
+    transition: height 0.3s ease;
+}
+.top-bar a::after{
+    content: " ";
+    position: absolute;
+    width: 2px;
+    height: 0;
+   bottom: 0;
+    right: 0;
+    background-color:#000000;
+    transition: height 0.3s ease;
+}
+.top-bar a:hover::before ,
+.top-bar a:hover::after{
+   height: 100%;
+}
+.top-bar a:hover{
+    color: #00000064;
+}
+.social-icons i {
+    color:  #034c00;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    display: inline-block;
+}
+.social-icons a i:hover{
+    color: #011e03;
+    transform: rotateY(180deg);
+}
+.top-right{
+    display: flex;
+    align-items: center;
+}
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    background: #d3e6c7;
+}
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+.nav-links li {
+    margin: 0 15px;
+}
+.nav-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 18px;
+}
+.nav-icons i:hover{
+    color:#003000;
+}
+.nav-icons i{
+    color: #007300;
+}
+.cart-icon {
+    position: relative;
+}
+.cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background:#000000;
+    color: #fffefe;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+.main-nav a {
+    text-decoration: none;
+    color: #333;
+    padding: 8px 15px;
+    position: relative;
+    display: inline-block;
+    transition: color 0.3s;
+}
+.main-nav a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-top: 2px solid #003000;
+    border-bottom: 2px solid#003000;
+    transform: scaleX(0); 
+    transition: transform 0.3s ease;
+}
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-left: 2px solid #003000;
+    border-right: 2px solid #003000;
+    transform: scaleY(0); 
+    transition: transform 0.3s ease;
+}
+.main-nav a:hover::before {
+    transform: scaleX(1); 
+}
+.main-nav a:hover::after {
+    transform: scaleY(1); 
+}
+.main-nav a:hover {
+    color:#003000;
+}
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #e4e4e4;
+    min-width: 285px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    border-top: 3px solid #003000;
+    z-index: 1000;
+    list-style: none;
+    padding: 15px;
+    gap: 20px;
+    border-radius: 8px;
+}
+.dropdown-column h3{
+    font-size: 14px;
+    color: #003000;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 8px;
+}
+.dropdown-column h3::after{
+    content: " ";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 35px;
+    border-bottom: 2px dotted #003000;
+}
+.dropdown-column a{
+    color: #727171;
+    padding: 8px 0;
+    display: block;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.dropdown-column a:hover{
+    color:#003000;
+    padding-left: 5px;
+}
+.dropdown:hover .dropdown-content{
+    display: flex;
+}
+.sale-bar {
+    background-color:#003000; 
+    color: #ffffff;            
+    text-align: center;       
+    padding: 12px 0;           
+    font-size: 14px;           
+}
+.sale-bar p {
+    margin: 0;                 
+}
+.sale-bar a {
+    color: rgb(92, 184, 95);            
+    text-decoration: underline; 
+    font-weight: bold;         
+    margin-left: 5px;          
+}
+.sale-bar a:hover {
+    color: #ffffff;           
+}
+.dropdown-content a::before, 
+.dropdown-content a::after {
+    display: none !important;
+}
+.dropdown-content a:hover {
+    color:#003000 !important;
+}
+.main-section {
+    height: 80vh;
+background-image: url(../img//WhatsApp\ Image\ 2026-02-16\ at\ 3.02.00\ AM.jpeg);
+background-repeat: no-repeat;
+background-position:center;
+background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    overflow: hidden;
+    position: relative;
+}
+.home-overlay{
+ position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.main-content h2{
+    margin-top: -5px;
+    font-size: 35px;
+   margin-bottom: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 10px rgba(241, 241, 241, 0.7);
+}
+.main-content p{
+    font-size: 18px;
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    line-height: 30px;
+    text-transform: capitalize;
+        text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+}
+.main-content button{
+    background-color: #2d5a27;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.main-content button:hover{
+    background-color: #1e3d1e;
+}
+ .logo i{
+    font-size: 40px;
+    color: #015101;
+ }
+/* ///////////////////////////////////////////// */
+.Flowering {
+    margin-top: 50px;
+    display: flex;
+    gap: 20px;
+    padding: 50px;
+}
+.Flowering-card {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+}
+.Flowering-card img {
+    width: 100%;
+    height: 500px;
+    display: block;
+    transition: transform 0.5s;
+}
+.Flowering-card:hover img {
+    transform: scale(1.1);
+}
+.overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 110px;
+    color: white;
+}
+.shop-now {
+    color: rgb(0, 37, 6);
+    text-decoration: underline;
+    display: none; 
+    margin-top: 10px;
+    font-size: 20px;
+
+}
+.Flowering-card:hover .shop-now {
+    display: block;
+}
+/* //////////////////////////////////////////////////////////////////////// */
+.parent50{
+   margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.Green-header {
+    width: 90%;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 20px 0; 
+    border-bottom: 1.5px solid #00510f; 
+    font-family: Arial, sans-serif;
+    margin-left: 5%;
+ }
+
+.Green-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: normal; 
+    color: #000000;
+}
+
+.Green-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none; 
+    display: flex;
+    gap: 20px; 
+}
+.Green-nav a {
+    text-decoration: none; 
+    color: #000000;
+    font-size: 16px;
+    position: relative; 
+    padding-bottom: 5px;   
+}
+.Green-nav a.active {
+    color: #1c8300; 
+}
+.Green-nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%; 
+    height: 2px; 
+    background-color: #1c8300; }
+.child10{
+    width: 270px;
+    height: 350px;
+    background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 3.12.01\ AM.jpeg);
+    background-size: cover ;
+    position: relative;
+    perspective: 900px;
+}
+.child-tow{
+    
+    background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 3.14.25\ AM.jpeg);
+}
+.child-tow2{
+    background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 3.20.07\ AM.jpeg);
+}
+.child-tow3{
+background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 3.25.24\ AM.jpeg);
+}
+.child10::after{
+    content: " ";
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: url(../img/WhatsApp\ Image\ 2026-02-16\ at\ 3.11.33\ AM.jpeg);
+    background-size: cover;
+   transform: rotateY(180deg);
+   transform-style: preserve-3d;
+    transition: all 1s linear;
+     backface-visibility: hidden;
+}
+.child-tow::after{
+    background-image: url(../img/WhatsApp\ Image\ 2026-02-15\ at\ 6.06.14\ PM.jpeg);
+}
+.child10:hover:after{
+   transform: rotateY(0deg);
+}
+.child-tow2::after{
+     background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 1.39.23\ PM.jpeg);
+} 
+.child-tow3::after{
+     background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 1.46.58\ PM.jpeg);
+} 
+.btn10-icon{
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.child10-icon{
+    width: 60%;
+    height: 50px;
+    background-color: rgb(248, 251, 251);
+    position: absolute;
+    visibility: hidden;
+    opacity: 0;
+    bottom: 20px;
+    margin-left: 20%;
+    z-index: 300;
+    transition: 1s;
+    transform: translateY(5px);
+}
+.child10:hover .child10-icon{
+    visibility: visible;
+    opacity: 1;
+    z-index: 300;
+    transition: all 1.2s linear;
+transform: translateY(0);
+bottom: 20px;
+}
+.child10-icon a i{
+    height: 100%;
+    width: 31.5%;
+    font-size: 25px;
+    line-height: 50px;
+}
+.child10-icon a{
+    color: #00621d;
+   text-align: center;
+} 
+.child10-icon a:hover i{
+    background-color: #00621d;
+    color: #ffffff;
+}
+.child-info{
+    margin-top: 360px;
+    text-align: center;
+}
+.child-info h3{
+    color: #014705;
+    text-transform: capitalize;
+    line-height: 50px;
+}
+.child-info span{
+    color: #9c9c9c;
+}
+.child-price1{
+margin-left: 15px;
+text-decoration: line-through;
+}
+/* /////////////////////////////////////////////////////// */
+.happy-section {
+    margin-top: 150px;
+  background-color: #1b5e30;
+  padding: 60px 20px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+.section-title33 {
+  font-size: 35px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #ffffff;
+}
+.happy-container {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+.happy-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.p-text {
+  font-size: 18px;
+  color: #bababa;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  padding: 0 40px;
+}
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.user-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  object-fit: cover;
+}
+.user-name {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+  color: #ffffff;
+}
+.user-role {
+  font-size: 14px;
+  color: #2d2d2d;
+  margin: 5px 0 0;
+}
+.news-img:hover{
+transform: scale(1.1);
+}
+.btn-icon77 {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.btn-icon77:hover {
+  color: #333;
+}
+/* /////////////////////////////////////////////////// */
+.parent55{
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.section55-title { 
+    text-align: center;
+    font-size: 32px; 
+    margin-top: 100px; 
+    font-weight: bold; }
+.child11{
+    width: 270px;
+    height: 350px;
+    background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 2.57.24\ PM.jpeg);
+    background-size: cover ;
+    position: relative;   
+}
+.child11::after{
+    content: " ";
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 11.14.57\ PM.jpeg);
+    background-size: cover;
+    transform: translateY(-100%);
+    transition: all 1s linear;
+     opacity: 0;
+     visibility: hidden;
+}
+.child11:hover:after{
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+.btn-icon{
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.child11-tow{
+    
+    background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 7.00.45\ PM.jpeg);
+}
+.child11-tow2{
+    background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 10.53.04\ PM.jpeg);
+}
+.child11-tow3{
+background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 10.56.56\ PM.jpeg);
+}
+.child11-tow::after{
+    background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 10.58.18\ PM.jpeg); 
+}
+.child11-tow2::after{
+     background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 1.39.23\ PM.jpeg);
+} 
+.child11-tow3::after{
+     background-image: url(../img/WhatsApp\ Image\ 2026-02-27\ at\ 11.18.25\ PM.jpeg);
+} 
+.child11-icon{
+    width: 60%;
+    height: 50px;
+    background-color: rgb(248, 251, 251);
+    position: absolute;
+    visibility: hidden;
+    opacity: 0;
+    bottom: 20px;
+    margin-left: 20%;
+    z-index: 300;
+    transition: 1s;
+    transform: translateY(5px);
+}
+.child11:hover .child11-icon{
+    visibility: visible;
+    opacity: 1;
+    z-index: 300;
+    transition: all 1.2s linear;
+transform: translateY(0);
+bottom: 20px;
+}
+.child11-icon a i{
+    height: 100%;
+    width: 31.5%;
+    font-size: 25px;
+    line-height: 50px;
+}
+.child11-icon a{
+    color: #00621d;
+   text-align: center;
+} 
+.child11-icon a:hover i{
+    background-color: #00621d;
+    color: #ffffff;
+}
+.child11-inf{
+    margin-top: 360px;
+    text-align: center;
+}
+.child11-inf h3{
+    color: #000000;
+    text-transform: capitalize;
+    line-height: 50px;
+}
+.child11-inf span{
+    color: #9c9c9c;
+}
+.child11-price1{
+margin-left: 15px;
+text-decoration: line-through;
+}
+/* /////////////////////////////////////////// */
+.decor { 
+    margin-top: 100px;
+    padding: 50px 10%;
+     text-align: center; }
+.section-title { 
+    font-size: 32px;
+     margin-bottom: 40px;
+      font-weight: bold;
+    color: #000; }
+.decor-container {
+    display: flex;
+    gap: 30px; 
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+.decor-card {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+}
+ .decor-img:hover{
+    transform: scale(1.1);
+}
+.decor-img img {
+    width: 100%;
+    height: 350px;
+    display: block;
+}
+.decor-content { padding: 20px 0; }
+.sp-decor { color: #888;
+     font-size: 14px; }
+.decor-content h3 {
+    font-size: 18px;
+    margin: 10px 0;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.decor-content h3:hover {
+     color: #238107; }
+.decor-content p { color: #666; 
+    font-size: 15px;
+     line-height: 1.6; }
+.read-more {
+    display: inline-block;
+    margin-top: 10px;
+    color: #017431;
+    text-decoration: underline;
+    font-weight: bold;
+    font-size: 14px;
+}
+/* /////////////////////////////////////////// */
+.container55{
+display: flex;  
+ justify-content: space-around;
+flex-wrap: wrap;
+ font-family: sans-serif;
+ min-width: 1200px;
+ margin: 0 auto;
+}
+.features {
+    padding: 60px 0;
+    border-top: 1px solid #eee;
+     background-color: #fff;
+}
+.feature-item {
+    text-align: center;
+    padding: 20px;
+    min-width: 200px;
+    flex: 1;
+    min-width: 200px;
+    transition: all 0.3s ease;
+}
+.icon-box{
+    font-size: 40px;
+    color: #555;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+.feature-item h4 {
+     color: #222;
+    font-size: 18px;
+margin-bottom: 8px; }
+.feature-item p {
+    color: #777;
+     font-size: 14px; }
+.feature-item:hover .icon-box{
+    transform:rotatex(360deg);
+    color:rgb(4, 78, 4);
+}
+/* ////////////////// */
+.section-end {
+    height: 550px;
+      width: 100%;
+  background-color: #121212;
+}
+.end-parent {
+    width: 90%;
+     margin: auto;
+    height: 100%;
+}
+.footer-top {
+    height: 20%;
+    padding: 0 20px;
+      display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+      border-bottom: 2px solid #178803;
+        width: 100%;
+}
+.foot-top-tit {
+    margin-left: -15px;
+    width: 40%;
+    height: 70%;
+}
+.foot-top-tit h2 {
+    color: rgb(247, 247, 245);
+    font-size: 25px;
+    padding-top: 15px;
+}
+.foot-top-tit p {
+  color: rgb(242, 242, 242);
+  padding-top: 10px;
+}
+.foot-top-email {
+      width: 52%;
+    height: 60%;
+    padding-top: 10px;
+}
+.foot-top-em {
+  width: 72%;
+   padding: 13px 20px;
+  font-size: 22px;
+ margin-left: 15px;
+}
+.foot-top-su {
+  width: 22%;
+  font-size: 18px;
+  padding: 17px 10px;
+  background-color: #1a7e44;
+  border: 0;
+  margin-left: 10px;
+  cursor: pointer;
+}
+.foot-top-su:hover {
+     transform: scale(1.1);
+}
+.foot-top-icon {  
+     width: 12%;
+    height: 50%;
+      display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.foot-top-icon a {
+    text-decoration: none;
+    color: #2ECC71;
+    font-size: 29px;
+}
+.foot-top-icon a:hover {
+   transform: scale(1.1);
+   color: #178803;
+}
+.footer-betwen {
+    height: 65%;
+      width: 100%;
+    padding-top: 50px;
+      display: flex;
+    justify-content: space-between;
+    align-items: center;
+      border-bottom: 2px solid #178803;
+}
+.foot-bet-logo{
+  width: 30%;
+    height: 30%;
+    padding-top: 15px;
+    margin-bottom: 120px;
+}
+.foot-be-logo1{
+    text-decoration: none;
+    font-size: 25px;
+    color: #2ECC71;
+}
+ .foot-bet-list {
+    width: 19%;
+    height: 80%;
+    padding: 19px 14px;
+    transition: 3s;
+}
+.foot-list h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color:  #2ECC71;
+}
+.foot-list li{
+ list-style: none;
+}
+.foot-list li a{
+  text-decoration: none;
+  color: #c9c7c7;
+ font-size: 18px;
+
+}
+.foot-list li:hover {
+    transform: scale(1.03);
+}
+.foot-list li a:hover  , .foot-bott-sp2:hover{
+    color: #2ECC71;
+    text-decoration: underline;
+}
+.foot-list li{
+    margin-top: 10px;
+}
+.footer-bottom {
+    height: 15%;
+      width: 100%;
+       display: flex;
+   justify-content: center;
+   align-items: center;
+}
+.footer-bottom span {
+  font-size: 22px;
+  padding-left: 15px;
+}
+.foot-bott-sp1{
+    color: #E0E0E0;
+}
+.foot-bott-sp2 {
+  color: #2ECC71;
+}
+.foot-bott-sp2:hover {
+    letter-spacing: 3px;
+}
+.foot-bott-sp1 i {
+  transition: transform 2s ease;
+}
+.foot-bott-sp1 i {
+  animation: pulse 1s infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    color: #2ECC71;
+  }
+  50% {
+    transform: scale(1.1); 
+     color:#2ECC71;
+  }
+  100% {
+    transform: scale(.5);
+  }
+}
